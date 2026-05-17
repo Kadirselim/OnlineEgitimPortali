@@ -1,0 +1,154 @@
+﻿@model List<Web.Models.Kurslar>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci Paneli</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+            body {
+                background: linear-gradient(135deg, #5b54fa 0%, #b854a6 100%);
+                min-height: 100vh;
+                padding: 2rem;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            .dashboard-card {
+                background: #ffffff;
+                border-radius: 20px;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+                min-height: 85vh;
+                padding: 30px;
+            }
+
+            .sidebar-link {
+                display: block;
+                padding: 12px 20px;
+                color: #666;
+                text-decoration: none;
+                border-radius: 50px;
+                margin-bottom: 10px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                background: #f4f4f4;
+            }
+
+                .sidebar-link:hover {
+                    background: #e9ecef;
+                    color: #333;
+                }
+
+                .sidebar-link.active {
+                    background: #5cb85c;
+                    color: white;
+                }
+
+            .btn-custom {
+                background-color: #5cb85c;
+                color: white;
+                border-radius: 50px;
+                padding: 6px 20px;
+                font-weight: bold;
+                border: none;
+                transition: all 0.3s ease;
+            }
+
+                .btn-custom:hover {
+                    background-color: #4cae4c;
+                    color: white;
+                }
+
+            .table-custom th {
+                border-bottom: 2px solid #eee;
+                color: #777;
+                font-weight: 600;
+            }
+
+            .table-custom td {
+                vertical-align: middle;
+                color: #555;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="dashboard-card">
+            <div class="row h-100">
+
+                <div class="col-md-3 border-end px-4">
+                    <div class="text-center mb-5 mt-3">
+                        <i class="fa fa-graduation-cap fa-4x mb-3" style="color: #cbd5e1;"></i>
+                        <h5 class="fw-bold" style="color: #333;">Öğrenci Paneli</h5>
+                        <p class="text-success fw-bold small">Hoş geldin, @ViewBag.OgrenciAd! 🎓</p>
+                    </div>
+
+                    <nav>
+                        <a href="/Ogrenci/Index" class="sidebar-link active">
+                            <i class="fa fa-search me-2"></i> Kurs Bul (Market)
+                        </a>
+                        <a href="/Ogrenci/AldigimKurslar" class="sidebar-link">
+                            <i class="fa fa-book-reader me-2"></i> Aldığım Kurslar
+                        </a>
+
+                        <div style="margin-top: 150px;"></div>
+                        <a href="/Auth/Login" class="sidebar-link" style="background: #fff0f0; color: #dc3545;">
+                            <i class="fa fa-sign-out-alt me-2"></i> Çıkış Yap
+                        </a>
+                        <a href="/Ogrenci/HesabimiSil" class="sidebar-link mt-5" style="background: #fff0f0; color: #dc3545; font-weight: bold;" onclick="return confirm('UYARI: Hesabınız ve tüm kurs kayıtlarınız kalıcı olarak silinecektir. Emin misiniz?');">
+                            <i class="fa fa-user-times me-2"></i> Hesabımı Sil
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="col-md-9 p-4">
+                    <h3 class="fw-bold mb-4" style="color: #333;">Alabileceğiniz Kurslar</h3>
+                    <p class="text-muted mb-4">Öğretmenlerimiz tarafından eklenen güncel derslerin listesi aşağıdadır. İstediğiniz kursa anında kayıt olabilirsiniz.</p>
+                    @if (TempData["Hata"] != null)
+                    {
+                        <div class="alert alert-warning fw-bold"><i class="fa fa-exclamation-triangle"></i> @TempData["Hata"]</div>
+                    }
+                    <div class="table-responsive">
+                        <table class="table table-hover table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Kurs Adı</th>
+                                    <th class="text-end">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model != null && Model.Count > 0)
+                                {
+                                    @foreach (var kurs in Model)
+                                    {
+                                        <tr>
+                                            <td><strong>@kurs.KursAdi</strong></td>
+                                            <td class="text-end">
+                                                <a href="/Ogrenci/KursuAl/@kurs.Id" class="btn btn-sm btn-custom shadow-sm px-4">Kursu Al</a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="2" class="text-center text-muted py-5">Sistemde henüz aktif bir kurs bulunmuyor.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

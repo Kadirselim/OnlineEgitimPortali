@@ -1,0 +1,131 @@
+﻿@model List<Web.Models.DersIcerikleri>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>İçerik Yönetimi - @ViewBag.KursAdi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+            body {
+                background: #f4f6f9;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            .header-bg {
+                background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+                color: white;
+                padding: 30px 0;
+            }
+
+            .card-custom {
+                border: none;
+                border-radius: 15px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            }
+
+            .lesson-item {
+                background: #fff;
+                border-left: 4px solid #5b54fa;
+                margin-bottom: 15px;
+                padding: 15px;
+                border-radius: 8px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            }
+    </style>
+</head>
+<body>
+
+    <div class="header-bg mb-4 shadow">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="fw-bold mb-1"><i class="fa fa-film me-2"></i> İçerik Yönetimi</h2>
+                    <p class="mb-0 text-light opacity-75">@ViewBag.KursAdi kursuna ders ve video ekliyorsunuz.</p>
+                </div>
+                <a href="/Kurslar/Index" class="btn btn-outline-light"><i class="fa fa-arrow-left me-1"></i> Kurslara Dön</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-5 mb-4">
+                <div class="card card-custom p-4">
+                    <h5 class="fw-bold mb-4 text-primary"><i class="fa fa-plus-circle me-2"></i>Yeni Ders Ekle</h5>
+
+                    <form asp-controller="Kurslar" asp-action="IcerikEkle" method="post">
+                        <input type="hidden" name="KursId" value="@ViewBag.KursId" />
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">Ders Başlığı</label>
+                            <input type="text" name="Baslik" class="form-control" placeholder="Örn: Bölüm 1: C#'a Giriş" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">Video URL (Opsiyonel)</label>
+                            <input type="url" name="VideoUrl" class="form-control" placeholder="Örn: https://youtube.com/watch?v=...">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">PDF / Döküman URL (Opsiyonel)</label>
+                            <input type="url" name="PdfUrl" class="form-control" placeholder="Örn: Google Drive veya PDF linki">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-secondary">Ders Notu / Metin (Opsiyonel)</label>
+                            <textarea name="MetinIcerik" class="form-control" rows="4" placeholder="Öğrencileriniz için ekstra notlar ekleyebilirsiniz..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 fw-bold py-2"><i class="fa fa-save me-1"></i> İçeriği Kaydet</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="card card-custom p-4">
+                    <h5 class="fw-bold mb-4 text-dark"><i class="fa fa-list me-2"></i>Kurs Müfredatı</h5>
+
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        @foreach (var ders in Model)
+                        {
+                            <div class="lesson-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1 fw-bold text-dark">
+                                        <span class="badge bg-secondary me-2">@ders.Sira</span> @ders.Baslik
+                                    </h6>
+                                    @if (!string.IsNullOrEmpty(ders.VideoUrl))
+                                    {
+                                        <small class="text-success"><i class="fa fa-play-circle me-1"></i> Video</small>
+                                    }
+                                    @if (!string.IsNullOrEmpty(ders.PdfUrl))
+                                    {
+                                        <small class="text-danger ms-2"><i class="fa fa-file-pdf me-1"></i> PDF</small>
+                                    }
+                                    @if (!string.IsNullOrEmpty(ders.MetinIcerik))
+                                    {
+                                        <small class="text-info ms-2"><i class="fa fa-file-alt me-1"></i> Not</small>
+                                    }
+                                </div>
+                                <a href="/Kurslar/IcerikSil?id=@ders.Id&kursId=@ders.KursId" class="btn btn-sm btn-outline-danger" title="Dersi Sil" onclick="return confirm('Bu dersi silmek istediğinize emin misiniz?');"><i class="fa fa-trash"></i></a>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-5 text-muted">
+                            <i class="fa fa-folder-open fa-3x mb-3 opacity-50"></i>
+                            <p>Bu kursa henüz hiçbir ders veya video eklenmemiş.</p>
+                            <small>Sol taraftaki formu kullanarak hemen müfredatı oluşturmaya başlayın.</small>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

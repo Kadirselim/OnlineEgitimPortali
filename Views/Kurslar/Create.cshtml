@@ -1,0 +1,128 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeni Kurs Ekle</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+            body {
+                background: linear-gradient(135deg, #5b54fa 0%, #b854a6 100%);
+                min-height: 100vh;
+                padding: 2rem;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            .dashboard-card {
+                background: #ffffff;
+                border-radius: 20px;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+                min-height: 85vh;
+                padding: 30px;
+            }
+
+            .sidebar-link {
+                display: block;
+                padding: 12px 20px;
+                color: #666;
+                text-decoration: none;
+                border-radius: 50px;
+                margin-bottom: 10px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                background: #f4f4f4;
+            }
+
+                .sidebar-link:hover {
+                    background: #e9ecef;
+                    color: #333;
+                }
+
+                .sidebar-link.active {
+                    background: #5cb85c;
+                    color: white;
+                }
+
+            .form-control-custom {
+                background: #eef2f3;
+                border: none;
+                border-radius: 50px;
+                padding: 12px 25px;
+                color: #333;
+            }
+
+                .form-control-custom:focus {
+                    background: #e2e8f0;
+                    box-shadow: none;
+                    outline: none;
+                }
+
+            .btn-custom {
+                background-color: #5cb85c;
+                color: white;
+                border-radius: 50px;
+                padding: 12px 40px;
+                font-weight: bold;
+                border: none;
+            }
+
+                .btn-custom:hover {
+                    background-color: #4cae4c;
+                    color: white;
+                }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="dashboard-card">
+            <div class="row h-100">
+
+                <div class="col-md-3 border-end px-4">
+                    <div class="text-center mb-5 mt-3">
+                        <i class="fa fa-user-circle fa-4x mb-3" style="color: #cbd5e1;"></i>
+                        <h5 class="fw-bold">Öğretmen Paneli</h5>
+                        <p class="text-muted small">Yeni Kurs Oluşturma</p>
+                    </div>
+                    <nav>
+                        <a href="/Kurslar/Index" class="sidebar-link">
+                            <i class="fa fa-book me-2"></i> Kurslarım
+                        </a>
+                        <a href="/Kurslar/Create" class="sidebar-link active">
+                            <i class="fa fa-plus me-2"></i> Yeni Kurs Ekle
+                        </a>
+                        <div style="margin-top: 100px;"></div>
+                        <a href="/Auth/OgretmenLogin" class="sidebar-link" style="background: #fff0f0; color: #dc3545;">
+                            <i class="fa fa-sign-out-alt me-2"></i> Çıkış Yap
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="col-md-9 p-4">
+                    <h3 class="fw-bold mb-5" style="color: #333;">Yeni Kurs Ekle</h3>
+
+                    <form asp-action="Create" method="post" class="row g-4" style="max-width: 600px;">
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold text-muted ms-3">Kurs Adı</label>
+                            <input type="text" name="KursAdi" class="form-control form-control-custom" placeholder="Örn: Sıfırdan C# Eğitimi" required>
+                        </div>
+
+                        <div class="col-12 mt-5">
+                            <button type="submit" class="btn btn-custom shadow-sm">
+                                <i class="fa fa-save me-2"></i>Kursu Veritabanına Kaydet
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

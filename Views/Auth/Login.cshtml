@@ -1,0 +1,169 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci Girişi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+            body {
+                /* Arka plan geçişi */
+                background: linear-gradient(135deg, #5b54fa 0%, #b854a6 100%);
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            .login-card {
+                background: #ffffff;
+                border-radius: 20px;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+                overflow: hidden;
+                width: 100%;
+                max-width: 900px;
+            }
+
+            .icon-section {
+                background: #fdfdfd;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 40px;
+            }
+
+            .icon-circle {
+                width: 250px;
+                height: 250px;
+                background: #f4f6f9;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .form-section {
+                padding: 60px 50px;
+            }
+
+            /* Oval Input Tasarımları */
+            .form-control-custom {
+                background: #eef2f3;
+                border: none;
+                border-radius: 50px;
+                padding: 12px 20px 12px 45px; /* İkonlar için soldan boşluk */
+                color: #333;
+                width: 100%;
+            }
+
+                .form-control-custom:focus {
+                    background: #e2e8f0;
+                    box-shadow: none;
+                    outline: none;
+                }
+
+            .input-group-custom {
+                position: relative;
+                margin-bottom: 20px;
+            }
+
+            .input-icon {
+                position: absolute;
+                left: 18px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #888;
+                z-index: 10;
+            }
+
+            /* Yeşil Buton Tasarımı */
+            .btn-custom {
+                background-color: #5cb85c;
+                color: white;
+                border-radius: 50px;
+                padding: 12px;
+                font-weight: bold;
+                border: none;
+                width: 100%;
+                transition: all 0.3s ease;
+            }
+
+                .btn-custom:hover {
+                    background-color: #4cae4c;
+                    color: white;
+                }
+
+            /* Alt Linkler */
+            .link-custom {
+                color: #666;
+                text-decoration: none;
+                font-size: 0.9rem;
+            }
+
+                .link-custom:hover {
+                    color: #333;
+                }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="login-card row g-0">
+
+                    <div class="col-md-6 icon-section d-none d-md-flex border-end">
+                        <div class="icon-circle">
+                            <i class="fa fa-laptop-code fa-5x" style="color: #4b5563;"></i>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 form-section">
+                        <div class="text-center mb-5">
+                            <h3 class="fw-bold" style="color: #333;">Öğrenci Girişi</h3>
+                        </div>
+
+                        @if (ViewBag.Hata != null)
+                        {
+                            <div class="alert alert-danger text-center fw-bold rounded-pill mb-4" role="alert" style="font-size: 0.9rem;">
+                                <i class="fa fa-exclamation-triangle me-2"></i> @ViewBag.Hata
+                            </div>
+                        }
+
+                        <form asp-controller="Auth" asp-action="Login" method="post">
+
+                            <div class="input-group-custom">
+                                <i class="fa fa-envelope input-icon"></i>
+                                <input type="email" name="Email" class="form-control-custom" placeholder="Email" required>
+                            </div>
+
+                            <div class="input-group-custom">
+                                <i class="fa fa-lock input-icon"></i>
+                                <input type="password" name="Sifre" class="form-control-custom" placeholder="Şifre" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-custom mt-4 mb-4">GİRİŞ YAP</button>
+
+                            <div class="text-center mt-4 pt-3 border-top">
+                                <a href="/Auth/OgrenciRegister" class="link-custom fw-bold d-block mb-3" style="color: #5b54fa; font-size: 1rem;">Yeni Hesap Oluştur ➔</a>
+
+                                <a href="/Auth/OgretmenLogin" class="link-custom fw-bold text-danger">
+                                    <i class="fa fa-graduation-cap me-1"></i> Öğretmen Girişi İçin Tıklayın
+                                </a>
+                            </div>
+                        </form>
+
+                    </div>
+
+                </div>  
+            </div>
+        </div>
+    </div>
+</body>
+</html>
